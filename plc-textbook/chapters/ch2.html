@@ -1,0 +1,36 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2장 타이머 5종 | 전기기능장 PLC 교재</title><link rel="stylesheet" href="../style.css"></head><body><header class="top"><a href="../index.html">전기기기제작반 · 전기기능장 PLC 교재</a></header><main><nav class="pn"><a href="ch1.html">← 1장 XG5000 설정과 PLC 연결</a><a href="../index.html">목차</a><a href="ch3.html">3장 카운터 4종 →</a></nav><div class="chap"><span>CHAPTER 02</span><h1>타이머 5종</h1><p class="sub">전기기기제작반 · 전기기능장 PLC 교재</p></div><div class="box"><h4>학습 목표</h4><ul><li>TON · TOFF · TMR · TMON · TRTG 다섯 타이머의 동작 원리를 구분한다.</li><li>타임차트를 보고 어떤 타이머인지 판단한다.</li><li>현재값 비교 접점으로 플리커(점멸) 회로를 만든다.</li></ul></div>
+<div class="call point"><b>핵심</b> XG5000 타이머 설정값 단위는 <strong>0.1초</strong>이다. 예) <code>100</code> = 10초, <code>30</code> = 3초, <code>20</code> = 2초. 적산·재동작 등 접점이 유지되는 타이머는 <strong>RST 코일</strong>로 초기화한다.</div>
+<h2>5종 타이머 비교표</h2>
+<div class="tw"><table><thead><tr><th>타이머</th><th>이름</th><th>한 줄 요약</th><th>입력 OFF 시</th></tr></thead><tbody><tr><td><strong>TON</strong></td><td>한시동작 순시복귀</td><td>입력 ON 후 설정시간이 지나야 출력 ON</td><td>즉시 복귀(OFF)</td></tr><tr><td><strong>TOFF</strong></td><td>순시동작 한시복귀</td><td>입력 ON 즉시 출력 ON</td><td>설정시간 뒤 OFF</td></tr><tr><td><strong>TMR</strong></td><td>적산(누적)</td><td>ON 시간을 누적해 설정값 도달 시 출력 ON</td><td>현재값 유지</td></tr><tr><td><strong>TMON</strong></td><td>모노스테이블</td><td>입력 ON 순간 출력 ON, 설정시간 뒤 OFF</td><td>영향 없이 감산</td></tr><tr><td><strong>TRTG</strong></td><td>재동작</td><td>설정시간 내 재입력하면 설정값으로 재설정</td><td>감산 진행</td></tr></tbody></table></div>
+<h2>1. TON — 한시동작 순시복귀 타이머</h2>
+<p>입력조건이 ON 되면 현재값이 <strong>가산(증가)</strong> 하여 설정값에 도달하면 접점이 ON 된다.</p>
+<figure><img src="../images/c2-002-000.jpg" alt="원본 그림" style="max-width:900px" loading="lazy"></figure>
+<figure><img src="../images/c2-002-002.jpg" alt="원본 그림" style="max-width:900px" loading="lazy"></figure>
+<h3>예제 2. TON 플리커 회로 (1초 ON / 1초 OFF)</h3>
+<figure><img src="../images/c2-003-003.jpg" alt="원본 그림" style="max-width:900px" loading="lazy"></figure>
+<div class="call point"><b>핵심</b> <code>T0001</code>이 2초가 되면 <code>¬T0001</code> 접점이 열려 타이머가 스스로 리셋된다. 현재값이 <strong>10 이상 20 미만(1~2초)</strong> 일 때만 출력하므로 1초 OFF, 1초 ON이 반복된다.</div>
+<h2>2. TOFF — 순시동작 한시복귀 타이머</h2>
+<p>입력이 ON → OFF 되면 현재값이 설정값에서 <strong>감산</strong>되어 0이 되는 순간 출력이 OFF 된다.</p>
+<figure><img src="../images/c2-004-005.jpg" alt="원본 그림" style="max-width:900px" loading="lazy"></figure>
+<figure><img src="../images/c2-004-007.jpg" alt="원본 그림" style="max-width:846px" loading="lazy"></figure>
+<figure><img src="../images/c2-004-008.jpg" alt="원본 그림" style="max-width:900px" loading="lazy"></figure>
+<h2>3. TMR — 적산 타이머</h2>
+<p>입력조건이 ON 되는 <strong>동안만</strong> 현재값이 누적되어 설정값에 도달하면 접점이 ON 된다. (t1 2초 + t2 1초 = 3초)</p>
+<figure><img src="../images/c2-005-010.jpg" alt="원본 그림" style="max-width:900px" loading="lazy"></figure>
+<figure><img src="../images/c2-005-011.jpg" alt="원본 그림" style="max-width:890px" loading="lazy"></figure>
+<h2>4. TMON — 모노스테이블 타이머</h2>
+<p>입력조건이 ON 되는 <strong>순간</strong> 출력이 ON 되고, 현재값이 설정값에서 감소해 0이 되면 OFF 된다. 짧은 펄스만 줘도 출력은 설정시간(3초) 유지된다.</p>
+<figure><img src="../images/c2-006-012.jpg" alt="원본 그림" style="max-width:900px" loading="lazy"></figure>
+<figure><img src="../images/c2-006-013.jpg" alt="원본 그림" style="max-width:900px" loading="lazy"></figure>
+<h2>5. TRTG — 재동작 타이머</h2>
+<p>현재값이 0이 되기 <strong>전에</strong> 입력을 다시 OFF → ON 하면 설정값으로 재설정된다. 5초가 끝나기 전에 다시 누르면 그때부터 다시 5초가 시작된다.</p>
+<figure><img src="../images/c2-007-015.jpg" alt="원본 그림" style="max-width:900px" loading="lazy"></figure>
+<figure><img src="../images/c2-007-017.jpg" alt="원본 그림" style="max-width:876px" loading="lazy"></figure>
+<h2>타임차트로 구분하는 요령</h2>
+<div class="tw"><table><thead><tr><th>타임차트에서 보이는 모습</th><th>타이머</th></tr></thead><tbody><tr><td>입력이 ON 된 뒤 늦게 켜지고, 입력이 꺼지면 바로 꺼진다</td><td>TON</td></tr><tr><td>바로 켜지고, 입력이 꺼진 뒤 늦게 꺼진다</td><td>TOFF</td></tr><tr><td>입력이 끊겼다 이어져도 시간이 합산된다</td><td>TMR</td></tr><tr><td>짧은 입력인데 출력은 일정 시간 유지된다</td><td>TMON</td></tr><tr><td>연속 입력 시 출력이 끊기지 않고 연장된다</td><td>TRTG</td></tr></tbody></table></div>
+<h2>확인 문제</h2>
+<p>① 플리커 회로의 비교 조건을 <code>T0001 ≥ 5 ∧ T0001 &lt; 20</code>으로 바꾸면 OFF · ON 시간은 각각 얼마인가?</p>
+<p>② 정전 후에도 누적 시간을 이어야 하는 작업에 알맞은 타이머는?</p>
+<p>③ 버튼을 짧게 한 번만 눌러도 램프를 3초간 켜려면?</p>
+<div class="call tip"><b>참고</b> <strong>정답</strong> ① OFF 0.5초 / ON 1.5초  ② TMR(적산)  ③ TMON, 설정값 30</div>
+<nav class="pn"><a href="ch1.html">← 1장 XG5000 설정과 PLC 연결</a><a href="../index.html">목차</a><a href="ch3.html">3장 카운터 4종 →</a></nav></main></body></html>

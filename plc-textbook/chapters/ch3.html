@@ -1,0 +1,45 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>3장 카운터 4종 | 전기기능장 PLC 교재</title><link rel="stylesheet" href="../style.css"></head><body><header class="top"><a href="../index.html">전기기기제작반 · 전기기능장 PLC 교재</a></header><main><nav class="pn"><a href="ch2.html">← 2장 타이머 5종</a><a href="../index.html">목차</a><a href="ch4.html">4장 기본 명령어 →</a></nav><div class="chap"><span>CHAPTER 03</span><h1>카운터 4종</h1><p class="sub">전기기기제작반 · 전기기능장 PLC 교재</p></div><div class="box"><h4>학습 목표</h4><ul><li>CTU · CTD · CTUD · CTR 네 가지 카운터의 동작을 구분한다.</li><li>카운터 현재값과 비교 접점을 이용해 순차 점등·소등 회로를 만든다.</li><li>리셋(RST)과 상·하한 처리(MOV, FMOV)를 익힌다.</li></ul></div>
+<h2>4종 카운터 비교표</h2>
+<div class="tw"><table><thead><tr><th>카운터</th><th>이름</th><th>동작</th></tr></thead><tbody><tr><td><strong>CTU</strong></td><td>가산</td><td>펄스마다 현재값 +1, 현재값 ≥ 설정값이면 출력 ON</td></tr><tr><td><strong>CTD</strong></td><td>감산</td><td>펄스마다 설정값에서 −1, 0이 되면 출력 ON</td></tr><tr><td><strong>CTUD</strong></td><td>가감산</td><td>U 입력에 +1, D 입력에 −1</td></tr><tr><td><strong>CTR</strong></td><td>링(반복)</td><td>설정값 도달 후 다음 입력이 들어오면 현재값 0으로</td></tr></tbody></table></div>
+<div class="call point"><b>핵심</b> 카운터 입력에는 입력 신호를 <strong>상승엣지(P) 접점</strong>으로 사용하고, 초기화는 <strong>RST 코일</strong>로 한다.</div>
+<h2>1. CTU — 가산 카운터</h2>
+<figure><img src="../images/c3-002-000.jpg" alt="원본 그림" style="max-width:900px" loading="lazy"></figure>
+<figure><img src="../images/c3-002-002.jpg" alt="원본 그림" style="max-width:900px" loading="lazy"></figure>
+<h3>예제 2. P00020 → P00021 → P00022 순서로 점등</h3>
+<figure><img src="../images/c3-003-008.jpg" alt="원본 그림" style="max-width:900px" loading="lazy"></figure>
+<figure><img src="../images/c3-003-004.jpg" alt="원본 그림" style="max-width:877px" loading="lazy"></figure>
+<figure><img src="../images/c3-003-006.jpg" alt="원본 그림" style="max-width:900px" loading="lazy"></figure>
+<h2>2. CTD — 감산 카운터</h2>
+<figure><img src="../images/c3-004-009.jpg" alt="원본 그림" style="max-width:900px" loading="lazy"></figure>
+<figure><img src="../images/c3-004-010.jpg" alt="원본 그림" style="max-width:900px" loading="lazy"></figure>
+<figure><img src="../images/c3-004-012.jpg" alt="원본 그림" style="max-width:900px" loading="lazy"></figure>
+<h3>예제 2. 설정값 4회, 현재값이 줄어들 때마다 점등</h3>
+<figure><img src="../images/c3-005-013.jpg" alt="원본 그림" style="max-width:900px" loading="lazy"></figure>
+<figure><img src="../images/c3-005-014.jpg" alt="원본 그림" style="max-width:856px" loading="lazy"></figure>
+<figure><img src="../images/c3-005-015.jpg" alt="원본 그림" style="max-width:900px" loading="lazy"></figure>
+<h2>3. CTUD — 가산 · 감산 카운터</h2>
+<figure><img src="../images/c3-006-017.jpg" alt="원본 그림" style="max-width:900px" loading="lazy"></figure>
+<figure><img src="../images/c3-006-019.jpg" alt="원본 그림" style="max-width:900px" loading="lazy"></figure>
+<figure><img src="../images/c3-007-020.jpg" alt="원본 그림" style="max-width:871px" loading="lazy"></figure>
+<p>정답은 <strong>① 양변환 접점 + 내부 릴레이(M)</strong> 방식과 <strong>② A접점 직접 입력</strong> 방식 두 가지이다. 현재값이 설정값을 넘지 않도록 <code>MOV</code>로 상한을 고정한다.</p>
+<figure><img src="../images/c3-007-022.jpg" alt="원본 그림" style="max-width:865px" loading="lazy"></figure>
+<h3>예제 2. 가산 시 순서대로 ON, 감산 시 역순으로 OFF</h3>
+<figure><img src="../images/c3-008-028.jpg" alt="원본 그림" style="max-width:900px" loading="lazy"></figure>
+<figure><img src="../images/c3-008-023.jpg" alt="원본 그림" style="max-width:788px" loading="lazy"></figure>
+<p class="label"><strong>풀이 1 — 카운터 1개 + 비교 접점</strong></p>
+<figure><img src="../images/c3-008-025.jpg" alt="원본 그림" style="max-width:892px" loading="lazy"></figure>
+<figure><img src="../images/c3-008-027.jpg" alt="원본 그림" style="max-width:873px" loading="lazy"></figure>
+<p class="label"><strong>풀이 2 — 카운터 3개(설정값 1, 2, 3)</strong></p>
+<figure><img src="../images/c3-009-029.jpg" alt="원본 그림" style="max-width:881px" loading="lazy"></figure>
+<div class="call tip"><b>참고</b> <strong>FMOV (Fill Move)</strong> — 하나의 소스 데이터를 연속된 여러 목적지에 한꺼번에 채워 넣는다. 예) <code>FMOV 0 D0 10</code> → D0부터 D9까지 10개를 모두 0으로 만든다.</div>
+<h2>4. CTR — 링 카운터(반복 카운터)</h2>
+<p>입력이 들어올 때마다 현재값을 +1 하고, 설정값에 도달한 후 입력이 OFF → ON 되면 현재값이 <strong>0으로</strong> 되돌아간다.</p>
+<figure><img src="../images/c3-010-031.jpg" alt="원본 그림" style="max-width:900px" loading="lazy"></figure>
+<figure><img src="../images/c3-010-033.jpg" alt="원본 그림" style="max-width:760px" loading="lazy"></figure>
+<figure><img src="../images/c3-010-035.jpg" alt="원본 그림" style="max-width:888px" loading="lazy"></figure>
+<h2>확인 문제</h2>
+<p>① CTU 설정값 5, 펄스 7회 입력 후 현재값과 출력은? (<code>¬C0001</code> 접점 사용)</p>
+<p>② CTD 설정값 4에 펄스를 2회 넣었을 때 현재값은?</p>
+<p>③ CTR 설정값 3에서 4번째 펄스가 들어오면?</p>
+<div class="call tip"><b>참고</b> <strong>정답</strong> ① 현재값 5에서 정지, 출력 ON  ② 2  ③ 현재값 0, 출력 OFF</div>
+<nav class="pn"><a href="ch2.html">← 2장 타이머 5종</a><a href="../index.html">목차</a><a href="ch4.html">4장 기본 명령어 →</a></nav></main></body></html>

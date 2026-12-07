@@ -1,0 +1,44 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>7장 순서도 (문제 · 정답) | 전기기능장 PLC 교재</title><link rel="stylesheet" href="../style.css"></head><body><header class="top"><a href="../index.html">전기기기제작반 · 전기기능장 PLC 교재</a></header><main><nav class="pn"><a href="ch5.html">← 5장 사칙연산 4종</a><a href="../index.html">목차</a><a href="ch9.html">9장 논리회로 →</a></nav><div class="chap"><span>CHAPTER 07</span><h1>순서도 (문제 · 정답)</h1><p class="sub">전기기기제작반 · 전기기능장 PLC 교재</p></div><div class="call tip"><b>참고</b> “틀리는 건 실패가 아니라, 생각했다는 증거다.” — <strong>먼저 직접 프로그램을 짜 본 뒤</strong> 정답을 확인하자.</div>
+<div class="box"><h4>학습 목표</h4><ul><li>순서도(Flow Chart)를 읽고 타임차트와 연결해 동작을 이해한다.</li><li>순서도의 판단 · 처리 기호를 SET/RST · 타이머 · 비교 접점으로 옮긴다.</li><li>점멸(플리커) 회로를 비교 방식과 접점 방식으로 작성한다.</li></ul></div>
+<h2>순서도를 래더로 옮기는 요령</h2>
+<div class="tw"><table><thead><tr><th>순서도</th><th>PLC 프로그램</th></tr></thead><tbody><tr><td>시작 → PB ON 판단(마름모)</td><td>상승엣지 접점(P)으로 <code>SET M00001</code></td></tr><tr><td>처리 상자(램프 점등)</td><td><code>M00001</code> 접점으로 출력 코일 구동</td></tr><tr><td>N초 후 / N초 동안</td><td><code>TON</code> (설정값 = N × 10)과 타이머 접점</td></tr><tr><td>주기 점멸 반복</td><td>TON 자기 리셋 + 비교 접점(<code>T &lt; 절반</code>) 또는 타이머 2개 교대</td></tr><tr><td>종료 또는 초기화</td><td><code>RST M00001</code> (필요 시 PB-B와 타이머 AND)</td></tr></tbody></table></div>
+<h2>1번 문제</h2>
+<figure><img src="../images/c7q-002-000.jpg" alt="원본 그림" style="max-width:539px" loading="lazy"></figure>
+<figure><img src="../images/c7q-002-001.jpg" alt="원본 그림" style="max-width:792px" loading="lazy"></figure>
+<h3>정답</h3>
+<figure><img src="../images/c7a-002-000.jpg" alt="원본 그림" style="max-width:900px" loading="lazy"></figure>
+<div class="call point"><b>핵심</b> PB-A 상승엣지로 M00001 SET → PL-A, PL-B 동시 점등, PB-B 상승엣지로 RST.</div>
+<h2>2번 문제</h2>
+<figure><img src="../images/c7q-003-002.jpg" alt="원본 그림" style="max-width:588px" loading="lazy"></figure>
+<figure><img src="../images/c7q-003-003.jpg" alt="원본 그림" style="max-width:787px" loading="lazy"></figure>
+<h3>정답</h3>
+<figure><img src="../images/c7a-002-002.jpg" alt="원본 그림" style="max-width:900px" loading="lazy"></figure>
+<div class="call point"><b>핵심</b> M00001이 ON 되는 동안 <code>TON T0001 20</code>이 동작하고, <code>¬T0001</code> 접점으로 PL-B를 <strong>2초 동안만</strong> 점등한다.</div>
+<h2>3번 문제</h2>
+<figure><img src="../images/c7q-004-004.jpg" alt="원본 그림" style="max-width:595px" loading="lazy"></figure>
+<figure><img src="../images/c7q-004-005.jpg" alt="원본 그림" style="max-width:774px" loading="lazy"></figure>
+<h3>정답 1 — 비교 방식 / 정답 2 — 접점 방식</h3>
+<figure><img src="../images/c7a-003-004.jpg" alt="원본 그림" style="max-width:900px" loading="lazy"></figure>
+<figure><img src="../images/c7a-003-006.jpg" alt="원본 그림" style="max-width:900px" loading="lazy"></figure>
+<figure><img src="../images/c7a-003-008.jpg" alt="원본 그림" style="max-width:900px" loading="lazy"></figure>
+<div class="call point"><b>핵심</b> <strong>비교 방식</strong>은 TON 하나(2초)로 자기 리셋하며 <code>T0001 &lt; 10</code>(1초)일 때 점등한다. <strong>접점 방식</strong>은 T0001, T0002 두 타이머가 교대로 동작한다.</div>
+<h2>4번 문제</h2>
+<figure><img src="../images/c7q-005-006.jpg" alt="원본 그림" style="max-width:700px" loading="lazy"></figure>
+<figure><img src="../images/c7q-005-008.jpg" alt="원본 그림" style="max-width:793px" loading="lazy"></figure>
+<h3>정답</h3>
+<figure><img src="../images/c7a-004-010.jpg" alt="원본 그림" style="max-width:900px" loading="lazy"></figure>
+<div class="call point"><b>핵심</b> T0001(1초 주기 반복)과 T0002(전체 2초)를 함께 쓴다. 점멸은 <code>T0001 &lt; 5</code> ∧ <code>¬T0002</code>이며 종료는 <strong>PB-B ∧ T0002</strong>일 때만 가능하다(점멸 중 PB-B는 무시). 1[Hz]는 0.5초 ON / 0.5초 OFF.</div>
+<h2>5번 문제</h2>
+<figure><img src="../images/c7q-006-010.jpg" alt="원본 그림" style="max-width:762px" loading="lazy"></figure>
+<figure><img src="../images/c7q-006-011.jpg" alt="원본 그림" style="max-width:770px" loading="lazy"></figure>
+<h3>정답</h3>
+<figure><img src="../images/c7a-004-012.jpg" alt="원본 그림" style="max-width:900px" loading="lazy"></figure>
+<div class="call point"><b>핵심</b> PL-A는 <code>T0001 &lt; 5</code>, PL-B는 <code>¬PL-A</code>일 때 교대 점멸(2회 후 <code>T0002</code>로 정지)하고, PL-C는 M00001 동안 계속 점등한다.</div>
+<h2>6번 문제</h2>
+<figure><img src="../images/c7q-007-012.jpg" alt="원본 그림" style="max-width:649px" loading="lazy"></figure>
+<figure><img src="../images/c7q-007-013.jpg" alt="원본 그림" style="max-width:789px" loading="lazy"></figure>
+<h3>정답</h3>
+<figure><img src="../images/c7a-005-014.jpg" alt="원본 그림" style="max-width:900px" loading="lazy"></figure>
+<div class="call point"><b>핵심</b> RTC 신호(P00000, 09:00~18:00) 중에 PB-B 상승엣지로 PL-A를 SET 한다. PB-C 상승엣지 <strong>또는 RTC 하강(18:00)</strong> 이면 RST. RTC 시간대 밖에서는 <code>¬RTC</code>로 PL-B가 점등한다.</div>
+<div class="call warn"><b>주의</b> 6번 순서도의 두 번째 판단 상자는 “PB-A ON”으로 표기되어 있으나, 타임차트와 정답 프로그램은 <strong>PB-B</strong> 기준으로 동작한다.</div>
+<nav class="pn"><a href="ch5.html">← 5장 사칙연산 4종</a><a href="../index.html">목차</a><a href="ch9.html">9장 논리회로 →</a></nav></main></body></html>

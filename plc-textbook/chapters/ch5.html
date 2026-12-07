@@ -1,0 +1,52 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>5장 사칙연산 4종 | 전기기능장 PLC 교재</title><link rel="stylesheet" href="../style.css"></head><body><header class="top"><a href="../index.html">전기기기제작반 · 전기기능장 PLC 교재</a></header><main><nav class="pn"><a href="ch4.html">← 4장 기본 명령어</a><a href="../index.html">목차</a><a href="ch7.html">7장 순서도 (문제 · 정답) →</a></nav><div class="chap"><span>CHAPTER 05</span><h1>사칙연산 4종</h1><p class="sub">전기기기제작반 · 전기기능장 PLC 교재</p></div><div class="box"><h4>학습 목표</h4><ul><li>ADD · SUB · MUL · DIV · ABS 명령의 형식과 결과 저장 위치를 안다.</li><li>카운터 값(또는 INC로 만든 값)을 연산해 출력 조건으로 활용한다.</li><li>최대값 고정(MOV), 잠금(SET), 초기화(FMOV · RST) 패턴을 익힌다.</li></ul></div>
+<h2>사칙연산 명령 요약</h2>
+<div class="tw"><table><thead><tr><th>명령</th><th>연산</th><th>결과 저장</th></tr></thead><tbody><tr><td>ADD</td><td>S1 + S2</td><td>D</td></tr><tr><td>SUB</td><td>S1 − S2</td><td>D</td></tr><tr><td>MUL</td><td>S1 × S2</td><td>D</td></tr><tr><td>DIV</td><td>S1 ÷ S2</td><td>몫은 D, 나머지는 D+1</td></tr><tr><td>ABS</td><td>|S|</td><td>D (부호를 떼고 양수로)</td></tr></tbody></table></div>
+<h2>이 장의 공통 입출력 · 패턴</h2>
+<div class="tw"><table><thead><tr><th>항목</th><th>내용</th></tr></thead><tbody><tr><td>입력</td><td>PB-A = P00000, PB-B = P00001, PB-C = P00002, SS-A = P00003</td></tr><tr><td>출력</td><td>PL-A = P00020, PL-B = P00021</td></tr><tr><td>데이터</td><td>D00001 = A 횟수, D00005 = B 횟수, D00010 = 연산 결과, <code>F00099</code>(_ON) = 상시 ON</td></tr><tr><td>패턴</td><td>① PB-A/B 상승엣지 + ¬M00001 → INC(또는 CTU)  ② 최대값 도달 시 MOV로 고정  ③ PB-C 상승엣지로 M00001 SET(입력 잠금)  ④ 결과 D00010 비교로 PL 출력  ⑤ SS-A로 FMOV · RST 초기화</td></tr></tbody></table></div>
+<h2>1. ADD — 더하기</h2>
+<figure><img src="../images/c5-002-000.jpg" alt="원본 그림" style="max-width:900px" loading="lazy"></figure>
+<figure><img src="../images/c5-002-001.jpg" alt="원본 그림" style="max-width:900px" loading="lazy"></figure>
+<figure><img src="../images/c5-002-002.jpg" alt="원본 그림" style="max-width:900px" loading="lazy"></figure>
+<p class="label"><strong>정답</strong></p>
+<figure><img src="../images/c5-003-003.jpg" alt="원본 그림" style="max-width:900px" loading="lazy"></figure>
+<figure><img src="../images/c5-003-004.jpg" alt="원본 그림" style="max-width:900px" loading="lazy"></figure>
+<h2>2. SUB — 빼기</h2>
+<figure><img src="../images/c5-004-005.jpg" alt="원본 그림" style="max-width:900px" loading="lazy"></figure>
+<figure><img src="../images/c5-004-006.jpg" alt="원본 그림" style="max-width:900px" loading="lazy"></figure>
+<figure><img src="../images/c5-004-007.jpg" alt="원본 그림" style="max-width:900px" loading="lazy"></figure>
+<p class="label"><strong>정답</strong></p>
+<figure><img src="../images/c5-005-008.jpg" alt="원본 그림" style="max-width:900px" loading="lazy"></figure>
+<figure><img src="../images/c5-005-009.jpg" alt="원본 그림" style="max-width:900px" loading="lazy"></figure>
+<h2>ABS — 절대값</h2>
+<figure><img src="../images/c5-006-010.jpg" alt="원본 그림" style="max-width:681px" loading="lazy"></figure>
+<figure><img src="../images/c5-006-011.jpg" alt="원본 그림" style="max-width:900px" loading="lazy"></figure>
+<figure><img src="../images/c5-006-012.jpg" alt="원본 그림" style="max-width:900px" loading="lazy"></figure>
+<p class="label"><strong>풀이 1번 (INC + MOV 방식)</strong></p>
+<figure><img src="../images/c5-007-014.jpg" alt="원본 그림" style="max-width:900px" loading="lazy"></figure>
+<p class="label"><strong>풀이 2번 (CTU 카운터 방식)</strong></p>
+<figure><img src="../images/c5-007-016.jpg" alt="원본 그림" style="max-width:900px" loading="lazy"></figure>
+<h2>3. MUL — 곱셈</h2>
+<figure><img src="../images/c5-008-017.jpg" alt="원본 그림" style="max-width:900px" loading="lazy"></figure>
+<figure><img src="../images/c5-008-018.jpg" alt="원본 그림" style="max-width:900px" loading="lazy"></figure>
+<figure><img src="../images/c5-008-019.jpg" alt="원본 그림" style="max-width:900px" loading="lazy"></figure>
+<p class="label"><strong>정답</strong></p>
+<figure><img src="../images/c5-009-020.jpg" alt="원본 그림" style="max-width:900px" loading="lazy"></figure>
+<figure><img src="../images/c5-009-021.jpg" alt="원본 그림" style="max-width:900px" loading="lazy"></figure>
+<h3>문제 2</h3>
+<figure><img src="../images/c5-009-023.jpg" alt="원본 그림" style="max-width:900px" loading="lazy"></figure>
+<figure><img src="../images/c5-009-025.jpg" alt="원본 그림" style="max-width:900px" loading="lazy"></figure>
+<p class="label"><strong>정답</strong></p>
+<figure><img src="../images/c5-010-026.jpg" alt="원본 그림" style="max-width:900px" loading="lazy"></figure>
+<h2>4. DIV — 나눗셈</h2>
+<figure><img src="../images/c5-011-027.jpg" alt="원본 그림" style="max-width:900px" loading="lazy"></figure>
+<figure><img src="../images/c5-011-029.jpg" alt="원본 그림" style="max-width:900px" loading="lazy"></figure>
+<figure><img src="../images/c5-011-030.jpg" alt="원본 그림" style="max-width:900px" loading="lazy"></figure>
+<p class="label"><strong>정답</strong></p>
+<figure><img src="../images/c5-012-031.jpg" alt="원본 그림" style="max-width:900px" loading="lazy"></figure>
+<div class="call warn"><b>주의</b> 0으로 나누는 것을 막기 위해 PB-A와 PB-B가 각각 <strong>1회 이상</strong> 입력된 상태에서만 M00001을 SET 한다.</div>
+<h3>문제 2</h3>
+<figure><img src="../images/c5-013-032.jpg" alt="원본 그림" style="max-width:900px" loading="lazy"></figure>
+<figure><img src="../images/c5-013-033.jpg" alt="원본 그림" style="max-width:900px" loading="lazy"></figure>
+<p class="label"><strong>정답</strong></p>
+<figure><img src="../images/c5-014-034.jpg" alt="원본 그림" style="max-width:900px" loading="lazy"></figure>
+<nav class="pn"><a href="ch4.html">← 4장 기본 명령어</a><a href="../index.html">목차</a><a href="ch7.html">7장 순서도 (문제 · 정답) →</a></nav></main></body></html>

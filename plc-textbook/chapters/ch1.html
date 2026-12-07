@@ -1,0 +1,28 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>1장 XG5000 설정과 PLC 연결 | 전기기능장 PLC 교재</title><link rel="stylesheet" href="../style.css"></head><body><header class="top"><a href="../index.html">전기기기제작반 · 전기기능장 PLC 교재</a></header><main><nav class="pn"><span></span><a href="../index.html">목차</a><a href="ch2.html">2장 타이머 5종 →</a></nav><div class="chap"><span>CHAPTER 01</span><h1>XG5000 설정과 PLC 연결</h1><p class="sub">전기기기제작반 · 전기기능장 PLC 교재</p></div><div class="box"><h4>학습 목표</h4><ul><li>PLC(XBC-DR32H)에 전원·공통선·USB를 올바르게 연결한다.</li><li>XG5000에서 새 프로젝트를 만들고 I/O 파라미터를 설정한다.</li><li>프로그램을 작성해 PLC에 쓰고 동작을 확인한다.</li><li>자주 쓰는 단축키를 익혀 작성 속도를 높인다.</li></ul></div>
+<h2>작업 흐름 한눈에 보기</h2>
+<div class="tw"><table><thead><tr><th>단계</th><th>작업</th><th>핵심</th></tr></thead><tbody><tr><td>0</td><td>PLC 선 연결</td><td>전원 220V · 노란선(공통) · USB</td></tr><tr><td>1</td><td>새 프로젝트</td><td>CPU 시리즈 XGB / 종류 XGB-XBCH</td></tr><tr><td>2</td><td>I/O 파라미터</td><td>슬롯 0(메인)에 XBC-DR32H</td></tr><tr><td>3</td><td>프로그램 작성</td><td>단축키 활용</td></tr><tr><td>4</td><td>접속 설정</td><td>USB · 로컬 → 접속</td></tr><tr><td>5</td><td>쓰기</td><td>접속 확인 후 〈쓰기〉</td></tr><tr><td>6</td><td>동작 확인</td><td>ERR 점등 시 조치 후 쓰기부터 다시</td></tr></tbody></table></div>
+<h2>0. PLC 선 연결</h2>
+<p>아래 그림과 같이 <strong>① 전원선(220V)</strong>, <strong>② 노란선(공통 연결선)</strong>, <strong>③ 단자 USB</strong>를 연결한다.</p>
+<figure><img src="../images/c1-002-000.jpg" alt="원본 그림" style="max-width:900px" loading="lazy"></figure>
+<figure><img src="../images/c1-002-001.jpg" alt="원본 그림" style="max-width:281px" loading="lazy"></figure>
+<div class="call tip"><b>참고</b> 그림에는 모델명이 XBC-DR23H로 인쇄되어 있으나 실습 기종은 <strong>XBC-DR32H</strong>(DC 24V 입력, 릴레이 출력 32점)이다. 이후 설정에서도 DR32H를 선택한다.</div>
+<h2>1. 새 프로젝트 만들기</h2>
+<p><code>CTRL + N</code>으로 새 프로젝트를 만들고 PLC 항목을 다음과 같이 지정한다.</p>
+<figure><img src="../images/c1-002-002.jpg" alt="원본 그림" style="max-width:539px" loading="lazy"></figure>
+<div class="tw"><table><thead><tr><th>항목</th><th>설정값</th></tr></thead><tbody><tr><td>CPU 시리즈</td><td><strong>XGB</strong></td></tr><tr><td>CPU 종류</td><td><strong>XGB-XBCH</strong></td></tr><tr><td>파일 위치</td><td>C:\XG5000\Projects (기본값)</td></tr></tbody></table></div>
+<h2>2. I/O 파라미터 설정</h2>
+<ul><li><code>ALT + 1</code>로 프로젝트 창을 연다.</li><li><strong>I/O 파라미터</strong>를 열어 0(메인) 슬롯에 <strong>XBC-DR32H</strong>를 넣는다.</li></ul><figure><img src="../images/c1-002-003.jpg" alt="원본 그림" style="max-width:180px" loading="lazy"></figure>
+<figure><img src="../images/c1-002-004.jpg" alt="원본 그림" style="max-width:600px" loading="lazy"></figure>
+<h2>3. 프로그램 작성 · 주요 단축키</h2>
+<div class="tw"><table><thead><tr><th>단축키</th><th>기능</th><th>단축키</th><th>기능</th></tr></thead><tbody><tr><td>ALT+1</td><td>프로젝트 창</td><td>CTRL+L</td><td>라인 삽입</td></tr><tr><td>ALT+2</td><td>결과 창</td><td>CTRL+D</td><td>라인 삭제</td></tr><tr><td>ALT+3</td><td>모니터 창</td><td>CTRL+I</td><td>셀 삽입</td></tr><tr><td>ALT+4</td><td>펑션블록 창</td><td>CTRL+T</td><td>셀 삭제</td></tr><tr><td>F1</td><td>사용설명서</td><td>CTRL+N</td><td>새 프로젝트</td></tr><tr><td>F3</td><td>A접점</td><td>SHIFT+F1</td><td>상승엣지</td></tr><tr><td>F4</td><td>B접점</td><td>SHIFT+F2</td><td>하강엣지</td></tr><tr><td>F5</td><td>가로선</td><td>SHIFT+F3</td><td>SET 코일</td></tr><tr><td>F6</td><td>세로선</td><td>SHIFT+F4</td><td>RESET 코일</td></tr><tr><td>F9</td><td>코일</td><td>SHIFT+F8</td><td>가로선 채우기</td></tr><tr><td>F10</td><td>펑션블록</td><td>SHIFT+F9</td><td>반전</td></tr></tbody></table></div>
+<h2>4. 접속 설정 (USB · 로컬)</h2>
+<p>설정 방법은 <strong>직접 설정</strong>, 방법은 <strong>USB</strong>, 단계는 <strong>로컬</strong>로 지정한 뒤 접속한다.</p>
+<figure><img src="../images/c1-003-005.jpg" alt="원본 그림" style="max-width:321px" loading="lazy"></figure>
+<h2>5. 쓰기</h2>
+<p>접속이 확인되면 툴바의 <strong>〈쓰기〉</strong> 버튼으로 프로그램을 PLC에 전송한다.</p>
+<figure><img src="../images/c1-003-006.png" alt="원본 그림" style="max-width:30px" loading="lazy"></figure>
+<h2>6. 동작 확인</h2>
+<p>PWR · RUN LED가 켜지면 정상이다. <strong>ERR(에러)에 불이 들어오면</strong> 아래 사진의 버튼을 내린 뒤 <strong>쓰기부터 다시</strong> 진행한다.</p>
+<figure><img src="../images/c1-003-007.jpg" alt="원본 그림" style="max-width:281px" loading="lazy"></figure>
+<h2>체크리스트</h2>
+<ul><li>220V · 노란선 · USB 연결을 마쳤다.</li><li>XGB / XGB-XBCH로 프로젝트를 만들고 슬롯 0에 XBC-DR32H를 넣었다.</li><li>USB · 로컬로 접속한 뒤 쓰기를 했다.</li><li>RUN 점등, ERR 소등을 확인했다.</li></ul><nav class="pn"><span></span><a href="../index.html">목차</a><a href="ch2.html">2장 타이머 5종 →</a></nav></main></body></html>

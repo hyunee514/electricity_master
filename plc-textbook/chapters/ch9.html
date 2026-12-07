@@ -1,0 +1,64 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>9장 논리회로 | 전기기능장 PLC 교재</title><link rel="stylesheet" href="../style.css"></head><body><header class="top"><a href="../index.html">전기기기제작반 · 전기기능장 PLC 교재</a></header><main><nav class="pn"><a href="ch7.html">← 7장 순서도 (문제 · 정답)</a><a href="../index.html">목차</a><span></span></nav><div class="chap"><span>CHAPTER 09</span><h1>논리회로</h1><p class="sub">전기기기제작반 · 전기기능장 PLC 교재</p></div><div class="call tip"><b>참고</b> “어설픈 휴식보다 끝까지 해낸 뒤의 성취감이 훨씬 달콤하다. 다시 시작한다.”</div>
+<div class="box"><h4>학습 목표</h4><ul><li>기본 논리 게이트(AND · OR · NOT · NOR · NAND · XOR · XNOR)를 래더로 옮긴다.</li><li>정지 우선 · 기동 우선 · 인터록 등 자기유지 논리를 구분한다.</li><li>논리회로도에서 타이머가 포함된 기출 유사 문제를 해결한다.</li></ul></div>
+<h2>논리회로 한눈에 보기</h2>
+<div class="tw"><table><thead><tr><th>번호</th><th>회로</th><th>논리식</th><th>PLC 접점 구성</th></tr></thead><tbody><tr><td>01</td><td>AND</td><td>A · B</td><td>A접점 직렬 / B접점 병렬 + 반전</td></tr><tr><td>02</td><td>OR</td><td>A + B</td><td>A접점 병렬 / B접점 직렬 + 반전</td></tr><tr><td>03</td><td>NOT</td><td>¬A</td><td>A접점 + 반전</td></tr><tr><td>04</td><td>NOR</td><td>¬(A + B)</td><td>A접점 병렬 + 반전 / B접점 직렬</td></tr><tr><td>05</td><td>NAND</td><td>¬(A · B)</td><td>A접점 직렬 + 반전 / B접점 병렬</td></tr><tr><td>06</td><td>XOR</td><td>A·¬B + ¬A·B</td><td>접점 2행 병렬</td></tr><tr><td>07</td><td>XNOR</td><td>¬A·¬B + A·B</td><td>접점 2행 병렬</td></tr><tr><td>08</td><td>1초 주기 펄스</td><td>(A + B) · F93</td><td>내부 플래그 F93(1초), F94(2초)</td></tr><tr><td>09</td><td>정지 우선</td><td>(A + PL) · ¬B</td><td>자기유지 + B접점 직렬</td></tr><tr><td>10</td><td>기동 우선</td><td>B + ¬A · PL</td><td>자기유지 + 기동 병렬</td></tr><tr><td>11</td><td>선입력 우선(인터록)</td><td>PL-A = A·¬PL-B / PL-B = B·¬PL-A</td><td>상대 출력 B접점</td></tr><tr><td>12</td><td>내부릴레이 풀이</td><td>A·¬B + ¬A + B + A·B</td><td>4행 병렬</td></tr><tr><td>13</td><td>AND + XOR</td><td>PL-A = A·B, PL-B = A ⊕ B</td><td>2출력</td></tr><tr><td>14</td><td>On Delay</td><td>TON 자기 리셋</td><td>시한 동작 회로</td></tr><tr><td>15</td><td>Off Delay</td><td>TOFF</td><td>시한 복귀 회로</td></tr><tr><td>16</td><td>기출 유사</td><td>3입력 인터록 + 10초 + NOR</td><td>3개 TON</td></tr></tbody></table></div>
+<div class="call point"><b>핵심</b> <code>반전(★)</code>은 직전까지의 연산 결과를 뒤집는다. 따라서 <strong>A접점 직렬 + ★ = B접점 병렬</strong>(드모르간)이 된다.</div>
+<h2>01. 논리곱 회로 (AND Gate)</h2>
+<figure><img src="../images/c9-002-000.jpg" alt="원본 그림" style="max-width:720px" loading="lazy"></figure>
+<figure><img src="../images/c9-002-001.jpg" alt="원본 그림" style="max-width:720px" loading="lazy"></figure>
+<figure><img src="../images/c9-002-002.jpg" alt="원본 그림" style="max-width:720px" loading="lazy"></figure>
+<h2>02. 논리합 회로 (OR Gate)</h2>
+<figure><img src="../images/c9-003-004.jpg" alt="원본 그림" style="max-width:720px" loading="lazy"></figure>
+<figure><img src="../images/c9-003-005.jpg" alt="원본 그림" style="max-width:720px" loading="lazy"></figure>
+<h2>03. 부정 회로 (NOT Gate)</h2>
+<figure><img src="../images/c9-004-006.jpg" alt="원본 그림" style="max-width:720px" loading="lazy"></figure>
+<figure><img src="../images/c9-004-007.jpg" alt="원본 그림" style="max-width:720px" loading="lazy"></figure>
+<h2>04. 부정 논리합 회로 (NOR Gate)</h2>
+<figure><img src="../images/c9-004-010.jpg" alt="원본 그림" style="max-width:720px" loading="lazy"></figure>
+<figure><img src="../images/c9-004-009.jpg" alt="원본 그림" style="max-width:720px" loading="lazy"></figure>
+<h2>05. 부정 논리곱 회로 (NAND Gate)</h2>
+<figure><img src="../images/c9-005-011.jpg" alt="원본 그림" style="max-width:720px" loading="lazy"></figure>
+<figure><img src="../images/c9-005-012.jpg" alt="원본 그림" style="max-width:720px" loading="lazy"></figure>
+<h2>06. 배타적 논리합 회로 (XOR)</h2>
+<figure><img src="../images/c9-006-014.jpg" alt="원본 그림" style="max-width:720px" loading="lazy"></figure>
+<figure><img src="../images/c9-006-016.jpg" alt="원본 그림" style="max-width:720px" loading="lazy"></figure>
+<div class="call point"><b>핵심</b> XOR는 두 입력이 <strong>다를 때</strong> ON, XNOR는 <strong>같을 때</strong> ON 이다.</div>
+<h2>07. 배타적 논리곱 회로 (XNOR)</h2>
+<figure><img src="../images/c9-007-017.jpg" alt="원본 그림" style="max-width:720px" loading="lazy"></figure>
+<figure><img src="../images/c9-007-018.jpg" alt="원본 그림" style="max-width:720px" loading="lazy"></figure>
+<h2>08. 내부 플래그 1초 주기 펄스 (F93)</h2>
+<figure><img src="../images/c9-007-020.jpg" alt="원본 그림" style="max-width:720px" loading="lazy"></figure>
+<figure><img src="../images/c9-007-022.jpg" alt="원본 그림" style="max-width:720px" loading="lazy"></figure>
+<figure><img src="../images/c9-007-023.jpg" alt="원본 그림" style="max-width:720px" loading="lazy"></figure>
+<h2>09. 정지 우선 회로</h2>
+<figure><img src="../images/c9-008-024.jpg" alt="원본 그림" style="max-width:720px" loading="lazy"></figure>
+<figure><img src="../images/c9-008-026.jpg" alt="원본 그림" style="max-width:720px" loading="lazy"></figure>
+<h2>10. 기동 우선 회로</h2>
+<figure><img src="../images/c9-008-028.jpg" alt="원본 그림" style="max-width:720px" loading="lazy"></figure>
+<figure><img src="../images/c9-008-029.jpg" alt="원본 그림" style="max-width:720px" loading="lazy"></figure>
+<figure><img src="../images/c9-008-030.jpg" alt="원본 그림" style="max-width:720px" loading="lazy"></figure>
+<h2>11. 선입력 우선(인터록) 회로</h2>
+<figure><img src="../images/c9-009-032.jpg" alt="원본 그림" style="max-width:720px" loading="lazy"></figure>
+<figure><img src="../images/c9-009-034.jpg" alt="원본 그림" style="max-width:720px" loading="lazy"></figure>
+<h2>12. 내부릴레이 풀이</h2>
+<figure><img src="../images/c9-010-035.jpg" alt="원본 그림" style="max-width:720px" loading="lazy"></figure>
+<figure><img src="../images/c9-010-036.jpg" alt="원본 그림" style="max-width:720px" loading="lazy"></figure>
+<div class="call tip"><b>참고</b> 불대수로 정리하면 <code>A·¬B + ¬A + B + A·B = 1</code> 이 되어 어떤 입력에서도 PL-A가 ON 된다. 4행 병렬 회로를 간소화하는 연습 문제로 활용해 보자.</div>
+<h2>13. AND 및 XOR 풀이</h2>
+<figure><img src="../images/c9-011-038.jpg" alt="원본 그림" style="max-width:720px" loading="lazy"></figure>
+<figure><img src="../images/c9-011-039.jpg" alt="원본 그림" style="max-width:720px" loading="lazy"></figure>
+<h2>14. On Delay Timer 회로</h2>
+<figure><img src="../images/c9-011-040.jpg" alt="원본 그림" style="max-width:720px" loading="lazy"></figure>
+<figure><img src="../images/c9-011-042.jpg" alt="원본 그림" style="max-width:720px" loading="lazy"></figure>
+<h2>15. Off Delay Timer 회로</h2>
+<figure><img src="../images/c9-012-043.jpg" alt="원본 그림" style="max-width:720px" loading="lazy"></figure>
+<figure><img src="../images/c9-012-044.jpg" alt="원본 그림" style="max-width:720px" loading="lazy"></figure>
+<h2>16. 과년도 유사 기출 문제</h2>
+<figure><img src="../images/c9-013-046.jpg" alt="원본 그림" style="max-width:621px" loading="lazy"></figure>
+<figure><img src="../images/c9-014-047.jpg" alt="원본 그림" style="max-width:720px" loading="lazy"></figure>
+<div class="call point"><b>핵심</b> PB-A · PB-B · PB-C는 각각 PL-A · PL-B · PL-C를 점등하고 서로 인터록으로 막는다. 각 램프는 <code>TON 100</code>(10초) 후 자동 소등되며, PL-D는 세 램프가 모두 꺼졌을 때(NOR) 점등한다.</div>
+<h2>확인 문제</h2>
+<p>① NOR 회로를 반전(★) 없이 접점만으로 만들려면?</p>
+<p>② XOR와 XNOR의 차이를 한 줄로 설명하시오.</p>
+<div class="call tip"><b>참고</b> <strong>정답</strong> ① B접점 두 개를 직렬로 연결(¬A · ¬B)  ② XOR는 입력이 다를 때, XNOR는 같을 때 ON</div>
+<nav class="pn"><a href="ch7.html">← 7장 순서도 (문제 · 정답)</a><a href="../index.html">목차</a><span></span></nav></main></body></html>

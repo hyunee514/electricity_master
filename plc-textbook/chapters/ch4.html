@@ -1,0 +1,44 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>4장 기본 명령어 | 전기기능장 PLC 교재</title><link rel="stylesheet" href="../style.css"></head><body><header class="top"><a href="../index.html">전기기기제작반 · 전기기능장 PLC 교재</a></header><main><nav class="pn"><a href="ch3.html">← 3장 카운터 4종</a><a href="../index.html">목차</a><a href="ch5.html">5장 사칙연산 4종 →</a></nav><div class="chap"><span>CHAPTER 04</span><h1>기본 명령어</h1><p class="sub">전기기기제작반 · 전기기능장 PLC 교재</p></div><div class="box"><h4>학습 목표</h4><ul><li>NOT · MCS · RST/SET · FF · BRST · MOV · INC/DEC · XCHG 명령어의 기능을 안다.</li><li>데이터 전송·증감·교환 명령으로 카운터와 비슷한 동작을 만든다.</li><li>펄스형(P) 명령과 일반 명령의 차이를 구분한다.</li></ul></div>
+<h2>명령어 요약</h2>
+<div class="tw"><table><thead><tr><th>명령</th><th>이름</th><th>기능</th></tr></thead><tbody><tr><td>NOT</td><td>반전</td><td>이전의 연산 결과를 반전</td></tr><tr><td>MCS / MCSCLR</td><td>마스터 컨트롤</td><td>MCS 조건 ON이면 MCSCLR까지 실행</td></tr><tr><td>RST / SET</td><td>리셋 / 셋</td><td>출력 OFF 유지 / ON 유지</td></tr><tr><td>FF</td><td>플립플롭</td><td>입력이 OFF→ON 될 때마다 출력 반전</td></tr><tr><td>BRST</td><td>비트 리셋</td><td>지정 비트부터 n개를 0으로</td></tr><tr><td>MOV / MOVP</td><td>데이터 전송</td><td>S의 워드 데이터를 D로 전송</td></tr><tr><td>INC / DEC</td><td>증가 / 감소</td><td>D에 ±1 후 D에 저장</td></tr><tr><td>XCHG</td><td>교환</td><td>두 워드 데이터를 서로 교환</td></tr></tbody></table></div>
+<h2>1. NOT — 반전</h2>
+<figure><img src="../images/c4-002-000.jpg" alt="원본 그림" style="max-width:637px" loading="lazy"></figure>
+<figure><img src="../images/c4-002-001.jpg" alt="원본 그림" style="max-width:635px" loading="lazy"></figure>
+<figure><img src="../images/c4-002-002.jpg" alt="원본 그림" style="max-width:635px" loading="lazy"></figure>
+<div class="call point"><b>핵심</b> 예제 1(B접점 5개 직렬 + NOT)과 예제 2(A접점 5개 병렬)는 같은 동작, 즉 <strong>OR</strong>이다. 드모르간 법칙을 확인해 보자.</div>
+<h2>2. MCS · MCSCLR — 마스터 컨트롤</h2>
+<figure><img src="../images/c4-003-003.jpg" alt="원본 그림" style="max-width:900px" loading="lazy"></figure>
+<figure><img src="../images/c4-003-004.jpg" alt="원본 그림" style="max-width:688px" loading="lazy"></figure>
+<ul><li>우선순위는 MCS 번호 <strong>0이 가장 높고</strong> 7(XGB)/15(XGK)가 가장 낮다.</li><li>사용은 우선순위가 높은 순서로, 해제는 그 역순으로 한다.</li><li>우선순위가 높은 MCSCLR을 해제하면 낮은 순위의 MCS 블록도 함께 해제된다.</li></ul><p class="label"><strong>응용 — 수동 · 자동 · 공통 회로</strong></p>
+<figure><img src="../images/c4-004-005.jpg" alt="원본 그림" style="max-width:564px" loading="lazy"></figure>
+<h2>3. RST — 출력 OFF 유지</h2>
+<figure><img src="../images/c4-005-006.jpg" alt="원본 그림" style="max-width:662px" loading="lazy"></figure>
+<figure><img src="../images/c4-005-007.jpg" alt="원본 그림" style="max-width:654px" loading="lazy"></figure>
+<h2>4. FF — 출력 반전</h2>
+<figure><img src="../images/c4-006-008.jpg" alt="원본 그림" style="max-width:661px" loading="lazy"></figure>
+<figure><img src="../images/c4-006-009.jpg" alt="원본 그림" style="max-width:668px" loading="lazy"></figure>
+<figure><img src="../images/c4-006-010.jpg" alt="원본 그림" style="max-width:668px" loading="lazy"></figure>
+<h2>5. BRST — 비트 리셋</h2>
+<figure><img src="../images/c4-007-011.jpg" alt="원본 그림" style="max-width:650px" loading="lazy"></figure>
+<figure><img src="../images/c4-007-012.jpg" alt="원본 그림" style="max-width:664px" loading="lazy"></figure>
+<div class="call warn"><b>주의</b> <strong>타이머(T)와 카운터(C) 디바이스는 BRST로 초기화할 수 없다.</strong> (RST 이용) 내부 릴레이(M) · 킵 릴레이(K) · 링크 릴레이(L) · 데이터 레지스터(D) 등 연속된 비트/워드의 일괄 리셋에 사용한다.</div>
+<h2>6. MOV · MOVP — 데이터 전송</h2>
+<figure><img src="../images/c4-008-013.jpg" alt="원본 그림" style="max-width:665px" loading="lazy"></figure>
+<figure><img src="../images/c4-008-014.jpg" alt="원본 그림" style="max-width:673px" loading="lazy"></figure>
+<h2>7. INC · INCP — 데이터 증가</h2>
+<figure><img src="../images/c4-009-016.jpg" alt="원본 그림" style="max-width:668px" loading="lazy"></figure>
+<figure><img src="../images/c4-009-015.jpg" alt="원본 그림" style="max-width:646px" loading="lazy"></figure>
+<div class="call tip"><b>참고</b> <code>_1ON</code>(1펄스 ON)은 F9B(F0009B), <code>_ON</code>(상시 ON)은 F99(F00099)로도 입력할 수 있다.</div>
+<h2>8. DEC · DECP — 데이터 감소</h2>
+<figure><img src="../images/c4-010-017.jpg" alt="원본 그림" style="max-width:642px" loading="lazy"></figure>
+<figure><img src="../images/c4-010-018.jpg" alt="원본 그림" style="max-width:674px" loading="lazy"></figure>
+<div class="call point"><b>핵심</b> 일반 A접점으로 구동할 때는 반드시 펄스형 <strong>DECP</strong>를 쓰고, 상승엣지(펄스) 접점으로 구동할 때는 DEC · INC도 사용할 수 있다.</div>
+<h3>예제 2. DEC로 만드는 순차 점등 (설정값 4)</h3>
+<figure><img src="../images/c4-011-020.jpg" alt="원본 그림" style="max-width:569px" loading="lazy"></figure>
+<figure><img src="../images/c4-011-019.jpg" alt="원본 그림" style="max-width:446px" loading="lazy"></figure>
+<figure><img src="../images/c4-012-021.jpg" alt="원본 그림" style="max-width:545px" loading="lazy"></figure>
+<h2>9. XCHG · XCHGP — 서로 교환</h2>
+<figure><img src="../images/c4-013-022.jpg" alt="원본 그림" style="max-width:575px" loading="lazy"></figure>
+<figure><img src="../images/c4-013-023.jpg" alt="원본 그림" style="max-width:558px" loading="lazy"></figure>
+<figure><img src="../images/c4-014-024.jpg" alt="원본 그림" style="max-width:561px" loading="lazy"></figure>
+<nav class="pn"><a href="ch3.html">← 3장 카운터 4종</a><a href="../index.html">목차</a><a href="ch5.html">5장 사칙연산 4종 →</a></nav></main></body></html>
